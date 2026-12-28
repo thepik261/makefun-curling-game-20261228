@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Sheet — Curling</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a1626; height: 100%; overflow: hidden; }
+  #wrap { display: flex; align-items: center; justify-content: center; height: 100vh;
+          background: radial-gradient(1200px 700px at 50% 30%, #14304f 0%, #0a1626 70%); }
+  canvas { width: min(100vw, 177.78vh); height: auto; display: block; cursor: crosshair;
+           box-shadow: 0 24px 80px rgba(0,0,0,.55); border-radius: 10px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
