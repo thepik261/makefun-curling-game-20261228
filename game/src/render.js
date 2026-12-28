@@ -65,6 +65,14 @@ function drawSheet(ctx) {
     const px = x + ((i * 521) % w), py = y + ((i * 331) % h);
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 46 + (i % 5) * 14, py + ((i % 7) - 3) * 3); ctx.stroke();
   }
+  // Free-guard zone: between the far hog line and the tee line, outside the
+  // house (the house rings are drawn over this shading, so only the guard
+  // area stays tinted). Guards parked here are protected early in an end.
+  ctx.fillStyle = "rgba(255,190,60,.13)";
+  ctx.fillRect(HOG_X, y, HOUSE.x - HOG_X, h);
+  ctx.fillStyle = "rgba(150,100,10,.85)";
+  ctx.font = `800 14px ${FONT}`; ctx.textAlign = "center";
+  ctx.fillText("FREE GUARD ZONE", (HOG_X + HOUSE.x) / 2, y + h - 14);
   // Centre line and side lines.
   ctx.strokeStyle = "rgba(70,120,170,.55)"; ctx.lineWidth = 2;
   line(ctx, x, CENTER_Y, x + w, CENTER_Y);
